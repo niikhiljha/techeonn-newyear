@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A New Year surprise for you ✨</title>
-<meta name="description" content="Someone made this just for you. Tap to open your New Year surprise.">
-<meta property="og:title" content="A New Year surprise for you ✨">
-<meta property="og:description" content="Someone made this just for you. Tap to open.">
+<title>I coded this for my crush ❤️ — Techeonn</title>
+<meta name="description" content="Main Techeonn hoon, aur maine ye website apni crush ke liye code ki hai. Tap karke kholo ❤️">
+<meta property="og:title" content="I coded this for my crush ❤️ — Techeonn">
+<meta property="og:description" content="Techeonn ne apni crush ke liye ye surprise banaya hai. Tap karke kholo ✨">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#ff4d8d;--gold:#ffd166;--violet:#7b2ff7}
@@ -83,66 +83,105 @@ input:focus{border-color:var(--gold)}
 #s6{justify-content:flex-start;overflow-y:auto;padding-top:40px}
 #s6 .year{font-size:clamp(52px,15vw,96px)}
 #s6 h2{font-size:clamp(24px,6.6vw,38px)}
+
+/* animated boy + girl */
+.couple{line-height:0;margin:2px 0}
+.couple svg{width:min(80vw,350px);height:auto;overflow:visible}
+.couple.small svg{width:min(62vw,260px)}
+.boy,.girl,.armGift,.heartFloat,.blushPulse{transform-box:fill-box}
+.boy{transform-origin:50% 100%;animation:bobBoy 1.5s ease-in-out infinite}
+.girl{transform-origin:50% 100%;animation:swayGirl 1.5s ease-in-out .35s infinite}
+@keyframes bobBoy{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+@keyframes swayGirl{0%,100%{transform:translateY(0) rotate(1.4deg)}50%{transform:translateY(-6px) rotate(-1.4deg)}}
+.armGift{transform-origin:8% 50%;animation:offer 1.5s ease-in-out infinite}
+@keyframes offer{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg) translateY(-3px)}}
+.heartFloat{transform-origin:50% 50%;animation:heartUp 2.2s ease-in-out infinite}
+.heartFloat.h2{animation-delay:.7s}.heartFloat.h3{animation-delay:1.3s}
+@keyframes heartUp{0%{transform:translateY(8px) scale(.75);opacity:.35}55%{opacity:1}100%{transform:translateY(-22px) scale(1.18);opacity:.25}}
+.blushPulse{animation:blush 1.5s ease-in-out infinite}
+@keyframes blush{0%,100%{opacity:.55}50%{opacity:1}}
+.couple.hug .boyMove{transform:translateX(20px)}
+.couple.hug .girlMove{transform:translateX(-20px)}
+.boyMove,.girlMove{transition:transform .8s cubic-bezier(.2,1.4,.4,1)}
+/* recording hints */
+.hint{margin-top:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 20px;font-weight:900;font-size:16px;animation:hintPulse 1.3s ease-in-out infinite}
+@keyframes hintPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.07);opacity:1}}
+#s0 .gift{font-size:78px}
+#s0 h1{font-size:clamp(34px,9.5vw,60px)}
+#s0 .count{margin:12px 0 4px}
+#s0 .count div{width:64px;padding:8px 0}
+#s0 .count b{font-size:25px}
+.screen{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+#s5 .couple.small svg{width:min(52vw,210px)}
+#s5 .loveCard{padding:20px 22px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="aurora"></div><canvas id="sky"></canvas><div id="floaters"></div>
-<div class="credit">made with ❤️ by @techeonn</div>
+<div class="credit">@techeonn ❤️</div>
 
 <!-- 1 teaser -->
 <section class="screen on" id="s0">
-  <div class="kicker">Someone made this for you</div>
+  <div class="kicker">Techeonn ne apni crush ke liye banaya hai</div>
+  <h1 class="shine" id="teaserTitle">I coded this<br>for my crush ❤️</h1>
+  <div class="couple" data-couple></div>
   <button class="gift" id="gift" aria-label="Open your surprise">🎁</button>
-  <h1 class="shine" id="teaserTitle">Psst…<br>ek surprise hai</h1>
-  <p class="sub">New Year se pehle, sirf tumhare liye. Tap karo, dekho kya hai 👇</p>
+  <p class="sub">Main <b>Techeonn</b> hoon… aur ye surprise sirf <b>tumhare</b> liye hai.</p>
+  <div class="hint">👆 Gift par tap karo</div>
   <div class="count" id="count"></div>
   <p class="small">2027 aane mein bas itna sa time bacha hai ⏳</p>
 </section>
 
 <!-- 2 personalized -->
 <section class="screen" id="s1">
-  <div class="kicker" id="fromLine">A wish from someone special</div>
-  <h1><span id="nameLine">Hey you</span> 💖</h1>
-  <p class="sub">2026 mein bahut kuch hua… par sabse achhi cheez?<br><b>Tum.</b> Isliye ye chhota sa surprise, sirf tumhare liye ✨</p>
+  <div class="kicker" id="fromLine">Techeonn ki taraf se, sirf tumhare liye 💌</div>
+  <h1><span id="nameLine">Hey meri crush</span> 💖</h1>
+  <div class="couple" data-couple></div>
+  <p class="sub">2026 ki sabse achhi cheez?<br><b>Tum.</b> Isliye maine tumhare liye ye poori website code kar di ✨</p>
   <div class="row"><button class="btn pink" data-next="2">Aage dekho →</button></div>
+  <div class="hint">👆 Button dabao</div>
 </section>
 
 <!-- 3 letter -->
 <section class="screen" id="s2">
   <div class="progress" id="letterProg">1 / 3</div>
+  <div class="couple small" data-couple></div>
   <div class="card" id="letterCard"></div>
   <div class="row"><button class="btn" id="letterBtn">Aur batao 👀</button></div>
-  <p class="small">tap karte raho, dil ki baat hai</p>
+  <div class="hint">👆 Tap karte raho, dil ki baat hai</div>
 </section>
 
 <!-- 4 balloons -->
 <section class="screen" id="s3">
-  <div class="kicker">Your turn</div>
-  <h2>6 balloons, 6 wishes 🎈</h2>
-  <p class="sub" style="margin:0">Ek-ek karke phodo, har balloon mein ek wish chhupi hai</p>
+  <div class="kicker">Maine tumhare liye chhupayi hain</div>
+  <h2>6 balloons, meri 6 wishes 🎈</h2>
+  <p class="sub" style="margin:0">Ek-ek karke phodo, har balloon mein tumhare liye ek wish hai</p>
   <div id="balloons"></div>
   <div id="wish">Pehla balloon phodo 👆</div>
+  <div class="hint">👆 Balloons par tap karo</div>
 </section>
 
 
 <!-- 5 gifts -->
 <section class="screen" id="s4">
-  <div class="kicker">Wait, aur hai 🎁</div>
-  <h2>6 gifts, sirf tumhare liye</h2>
-  <p class="sub" style="margin:0">Ek-ek gift kholo, dekho andar kya hai 👇</p>
+  <div class="kicker">Ruko, main aur de raha hoon 🎁</div>
+  <h2>Main tumhe 6 gifts de raha hoon</h2>
+  <p class="sub" style="margin:0">Ek-ek gift kholo, dekho maine tumhare liye kya rakha hai 👇</p>
   <div id="gifts"></div>
   <div id="giftMsg">Pehla gift kholo 👆</div>
+  <div class="hint">👆 Gifts par tap karo</div>
 </section>
 
 <!-- 6 pyara message -->
 <section class="screen" id="s5">
   <div class="loveCard">
     <span class="big">💌</span>
-    <h2 style="margin:6px 0">Ek pyara sa message,<br>sirf tumhare liye</h2>
+    <h2 style="margin:6px 0">Mera pyara sa message,<br>sirf tumhare liye</h2>
+    <div class="couple small hug" data-couple></div>
     <p>Ye 6 gifts abhi virtual hain…<br>
     par <span class="hl">real chahiye to hug se leke sab milega</span> 🤗❤️</p>
     <p><b>These 6 gifts are for you<br>on this New Year</b> 🎁✨</p>
     <p>Bas ek chhoti si request hai…<br><span class="hl">please make some time to text me</span> 🥺💬</p>
-    <p class="small" id="msgFrom">— tumhara wala</p>
+    <p class="small" id="msgFrom">— Techeonn, tumhara wala ❤️</p>
   </div>
   <div class="row"><button class="btn pink" data-next="6">Aakhri surprise 🎆</button></div>
 </section>
@@ -152,12 +191,13 @@ input:focus{border-color:var(--gold)}
   <div class="kicker">✨ Happy New Year ✨</div>
   <div class="year shine">2027</div>
   <h2 id="finalLine">Tumhara saal ho, bas tumhara 💫</h2>
-  <p class="sub">Jo chaha tha, wo mile. Jo khoya tha, usse better mile.<br>Aur haan… <b>main hamesha yahin hoon.</b> ❤️</p>
+  <div class="couple hug" data-couple></div>
+  <p class="sub">Jo chaha tha, wo mile. Jo khoya tha, usse better mile.<br>Aur haan… <b>main, Techeonn, hamesha yahin hoon.</b> ❤️</p>
   <div class="row">
     <button class="btn pink" id="waShare">WhatsApp pe bhejo 💌</button>
     <button class="btn" id="again">Phir se dekho 🔁</button>
   </div>
-  <p class="sub" style="margin-top:26px"><b>Apni crush ko bhi bhejna hai?</b><br>Naam daalo, apna link banao 👇</p>
+  <p class="sub" style="margin-top:26px"><b>Tum bhi apni crush ke liye banana chahte ho?</b><br>Naam daalo, apna link banao 👇</p>
   <input id="inName" placeholder="Uska naam (crush ka 😉)" maxlength="24">
   <input id="inFrom" placeholder="Tumhara naam" maxlength="24">
   <div class="row">
@@ -174,10 +214,66 @@ input:focus{border-color:var(--gold)}
 <script>
 const q=new URLSearchParams(location.search);
 const name=(q.get('name')||'').trim().slice(0,24), from=(q.get('from')||'').trim().slice(0,24);
-if(name){document.getElementById('nameLine').textContent='Hey '+name;document.title='For '+name+' ✨ New Year surprise';}
-if(from)document.getElementById('fromLine').textContent='A wish from '+from+' 💌';
-if(from)document.getElementById('msgFrom').textContent='— '+from+', tumhara wala 💌';
+if(name){document.getElementById('nameLine').textContent='Hey '+name;document.title='For '+name+' ❤️ — Techeonn ne banaya hai';}
+if(from)document.getElementById('fromLine').textContent=from+' ki taraf se, sirf tumhare liye 💌';
+if(from)document.getElementById('msgFrom').textContent='— '+from+', tumhara wala ❤️';
 if(name)document.getElementById('finalLine').textContent=name+', tumhara saal ho 💫';
+
+
+/* animated boy (Techeonn) giving flowers to his crush */
+const COUPLE = `<svg viewBox="0 0 320 196" role="img" aria-label="Techeonn apni crush ko phool de raha hai">
+<ellipse cx="160" cy="184" rx="128" ry="10" fill="rgba(0,0,0,.35)"/>
+<g class="boyMove"><g class="boy">
+  <rect x="72" y="132" width="17" height="42" rx="7" fill="#2b3a67"/>
+  <rect x="98" y="132" width="17" height="42" rx="7" fill="#22305a"/>
+  <ellipse cx="78" cy="178" rx="15" ry="7" fill="#fff"/><ellipse cx="110" cy="178" rx="15" ry="7" fill="#fff"/>
+  <path d="M62 82 Q62 66 80 64 L108 64 Q126 66 126 84 L124 138 Q94 148 64 138 Z" fill="#14b8a6"/>
+  <path d="M80 64 Q94 78 108 64 L104 88 Q94 96 84 88 Z" fill="#0d9488"/>
+  <rect x="82" y="112" width="26" height="20" rx="6" fill="#0d9488"/>
+  <path d="M64 84 Q48 104 52 126" stroke="#14b8a6" stroke-width="15" stroke-linecap="round" fill="none"/>
+  <circle cx="53" cy="130" r="8" fill="#f2c29b"/>
+  <circle cx="94" cy="42" r="30" fill="#f6c79b"/>
+  <path d="M63 40 Q60 8 94 8 Q128 8 125 42 Q118 24 104 27 Q112 16 96 20 Q74 24 63 40Z" fill="#241a2e"/>
+  <circle cx="83" cy="45" r="3.4" fill="#241a2e"/><circle cx="106" cy="45" r="3.4" fill="#241a2e"/>
+  <circle cx="84.2" cy="43.8" r="1.2" fill="#fff"/><circle cx="107.2" cy="43.8" r="1.2" fill="#fff"/>
+  <path d="M86 58 Q94 65 103 58" stroke="#b3543f" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <ellipse class="blushPulse" cx="72" cy="56" rx="7" ry="4.5" fill="#ff9db4"/>
+  <ellipse class="blushPulse" cx="117" cy="56" rx="7" ry="4.5" fill="#ff9db4"/>
+  <g class="armGift">
+    <path d="M122 88 Q146 92 158 104" stroke="#14b8a6" stroke-width="15" stroke-linecap="round" fill="none"/>
+    <circle cx="160" cy="106" r="8" fill="#f2c29b"/>
+    <path d="M160 104 L176 78 M162 106 L186 84 M158 102 L166 74" stroke="#2f9e5f" stroke-width="4" stroke-linecap="round"/>
+    <path d="M152 100 L178 92 L168 118 Q158 112 152 100Z" fill="#ffd166"/>
+    <circle cx="176" cy="72" r="11" fill="#ff4d8d"/><circle cx="190" cy="80" r="10" fill="#ff7ab0"/>
+    <circle cx="164" cy="68" r="9" fill="#e63946"/><circle cx="181" cy="60" r="8" fill="#ffd166"/>
+    <circle cx="176" cy="72" r="4" fill="#fff3b0"/><circle cx="190" cy="80" r="3.6" fill="#fff3b0"/>
+    <circle cx="164" cy="68" r="3.2" fill="#ffd166"/><circle cx="181" cy="60" r="3" fill="#ff4d8d"/>
+  </g>
+</g></g>
+<g class="girlMove"><g class="girl">
+  <path d="M196 34 Q190 104 202 140 L252 140 Q264 100 256 34 Q226 12 196 34Z" fill="#3a2436"/>
+  <rect x="214" y="140" width="13" height="34" rx="6" fill="#f6c79b"/>
+  <rect x="234" y="140" width="13" height="34" rx="6" fill="#f2c29b"/>
+  <ellipse cx="218" cy="178" rx="13" ry="6.5" fill="#ff4d8d"/><ellipse cx="242" cy="178" rx="13" ry="6.5" fill="#ff4d8d"/>
+  <path d="M226 74 L196 148 Q226 160 258 148 Z" fill="#ff5e93"/>
+  <path d="M226 74 L208 148 Q226 154 244 148 Z" fill="#ff7ab0"/>
+  <path d="M210 84 Q196 70 202 54" stroke="#f6c79b" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M244 84 Q258 70 252 54" stroke="#f6c79b" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <circle cx="226" cy="44" r="29" fill="#ffd3ac"/>
+  <path d="M197 42 Q196 12 226 12 Q257 12 255 44 Q248 26 236 30 Q240 20 226 24 Q208 27 197 42Z" fill="#3a2436"/>
+  <circle cx="253" cy="30" r="7" fill="#ff4d8d"/><circle cx="253" cy="30" r="3" fill="#ffd166"/>
+  <path d="M206 47 Q211 42 216 47" stroke="#241a2e" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M237 47 Q242 42 247 47" stroke="#241a2e" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="219" cy="60" rx="4.5" ry="5.5" fill="#c2436b"/>
+  <ellipse class="blushPulse" cx="204" cy="57" rx="8.5" ry="5.5" fill="#ff8fab"/>
+  <ellipse class="blushPulse" cx="249" cy="57" rx="8.5" ry="5.5" fill="#ff8fab"/>
+  <circle cx="203" cy="52" r="7.5" fill="#ffd3ac"/><circle cx="251" cy="52" r="7.5" fill="#ffd3ac"/>
+</g></g>
+<text class="heartFloat" x="150" y="46" font-size="24">💖</text>
+<text class="heartFloat h2" x="178" y="30" font-size="18">💗</text>
+<text class="heartFloat h3" x="128" y="26" font-size="16">✨</text>
+</svg>`;
+document.querySelectorAll('[data-couple]').forEach(el=>{el.innerHTML=COUPLE;});
 
 /* countdown to Jan 1 2027 local */
 const target=new Date(2027,0,1);
@@ -201,7 +297,7 @@ document.getElementById('again').onclick=()=>go(0);
 const letters=[
  ['🌙','Sach bolun?','2026 ki har achhi yaad mein kahin na kahin tum ho. Bina wajah smile karne ki wajah bhi tum hi ho.'],
  ['💌','Ek chhoti si baat…','Tumse baat ho ya na ho, din tumhare khayal se hi shuru hota hai. Ye wala saal bhi aise hi shuru karna hai.'],
- ['🌟','2027 ka plan','Zyada kuch nahi — bas tum haste raho, aage badhte raho… aur kabhi-kabhi mujhe bhi yaad kar lena. Deal? 🤝']];
+ ['🌟','2027 ka plan','Zyada kuch nahi — bas tum haste raho, aage badhte raho… aur kabhi-kabhi mujhe, Techeonn ko, yaad kar lena. Deal? 🤝']];
 let li=0;
 function showLetter(){const L=letters[li];
  document.getElementById('letterCard').innerHTML='<span class="big">'+L[0]+'</span><h2 style="margin:6px 0">'+L[1]+'</h2><p>'+L[2]+'</p>';
@@ -247,7 +343,7 @@ giftItems.forEach((g,i)=>{const b=document.createElement('button');b.className='
 let myLink='';
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
 document.getElementById('waShare').onclick=()=>{
- const txt='✨ Happy New Year 2027'+(name?' '+name:'')+'! Maine tumhare liye ek surprise banaya hai, kholo 👇\n'+location.href;
+ const txt='✨ Happy New Year 2027'+(name?' '+name:'')+'! Main Techeonn hoon, maine tumhare liye ye website code ki hai, kholo 👇\n'+location.href;
  open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');};
 document.getElementById('makeLink').onclick=()=>{
  const n=document.getElementById('inName').value.trim(),f=document.getElementById('inFrom').value.trim();
