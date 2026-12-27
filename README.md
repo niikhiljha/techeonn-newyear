@@ -7,7 +7,9 @@ A crazy-animated, multi-screen New Year wish website you send directly to your c
 2. 💖 Personalised screen with her/his name + fireworks
 3. 💌 A 3-page tap-through letter (dil ki baat)
 4. 🎈 Pop 6 balloons — 6 hidden wishes
-5. 🎆 Happy New Year 2027 fireworks finale + WhatsApp share + make-your-own-link
+5. 🎁 Open 6 animated gifts one by one — flowers, chocolates, teddy, perfume, watch, cake
+6. 💌 Pyara message: real chahiye to hug se leke sab milega — these 6 gifts for you on this New Year, please make some time to text me
+7. 🎆 Happy New Year 2027 finale + Made by Techeonn + Comment for link + WhatsApp share + make-your-own-link
 
 ## Personalise it
 ```

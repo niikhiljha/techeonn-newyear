@@ -61,9 +61,28 @@ input:focus{border-color:var(--gold)}
 .spark{position:fixed;z-index:8;pointer-events:none;font-size:18px;animation:spark .8s ease-out forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(0) rotate(160deg);opacity:0}}
 .year{font-size:clamp(64px,20vw,130px);font-weight:900;line-height:1;margin:4px 0}
-#s4{justify-content:flex-start;overflow-y:auto;padding-top:44px}
-#s4 .year{font-size:clamp(56px,16vw,104px)}
-#s4 h2{font-size:clamp(26px,7vw,40px)}
+
+
+#gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(94vw,520px);margin:14px 0 6px}
+.giftbox{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border-radius:22px;padding:16px 4px 12px;cursor:pointer;color:#fff;font:inherit;animation:floaty 2.4s ease-in-out infinite;transition:transform .15s}
+.giftbox:active{transform:scale(.92)}
+.giftbox .ge{display:block;font-size:52px;line-height:1.15;filter:drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+.giftbox .gl{display:block;font-size:13px;font-weight:800;margin-top:6px;opacity:.92}
+.giftbox.open{background:linear-gradient(160deg,rgba(255,209,102,.35),rgba(255,77,141,.35));border-color:var(--gold)}
+.giftbox.open .ge{animation:giftPop .7s cubic-bezier(.2,1.8,.4,1)}
+@keyframes giftPop{0%{transform:scale(.2) rotate(-18deg)}60%{transform:scale(1.45) rotate(8deg)}100%{transform:scale(1.12)}}
+#giftMsg{min-height:58px;font-size:clamp(18px,5.2vw,23px);font-weight:800;line-height:1.4;max-width:520px}
+.loveCard{background:linear-gradient(165deg,rgba(255,77,141,.28),rgba(123,47,247,.28));border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);border-radius:30px;padding:28px 24px;max-width:540px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:cardIn .6s cubic-bezier(.2,1.5,.4,1)}
+.loveCard .big{font-size:70px;display:inline-block;animation:bounce 1.5s ease-in-out infinite}
+.loveCard p{font-size:clamp(18px,5vw,22px);line-height:1.6;margin:12px 0}
+.loveCard .hl{color:var(--gold);font-weight:900}
+.endBadges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.endBadges span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;font-weight:900;font-size:15px;animation:pulse 1.8s ease-in-out infinite}
+.madeBy{font-size:clamp(22px,6vw,30px);font-weight:900;margin:18px 0 2px}
+#commentCta{font-size:clamp(19px,5.4vw,24px);font-weight:900;color:var(--gold)}
+#s6{justify-content:flex-start;overflow-y:auto;padding-top:40px}
+#s6 .year{font-size:clamp(52px,15vw,96px)}
+#s6 h2{font-size:clamp(24px,6.6vw,38px)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="aurora"></div><canvas id="sky"></canvas><div id="floaters"></div>
@@ -104,8 +123,32 @@ input:focus{border-color:var(--gold)}
   <div id="wish">Pehla balloon phodo 👆</div>
 </section>
 
-<!-- 5 final -->
+
+<!-- 5 gifts -->
 <section class="screen" id="s4">
+  <div class="kicker">Wait, aur hai 🎁</div>
+  <h2>6 gifts, sirf tumhare liye</h2>
+  <p class="sub" style="margin:0">Ek-ek gift kholo, dekho andar kya hai 👇</p>
+  <div id="gifts"></div>
+  <div id="giftMsg">Pehla gift kholo 👆</div>
+</section>
+
+<!-- 6 pyara message -->
+<section class="screen" id="s5">
+  <div class="loveCard">
+    <span class="big">💌</span>
+    <h2 style="margin:6px 0">Ek pyara sa message,<br>sirf tumhare liye</h2>
+    <p>Ye 6 gifts abhi virtual hain…<br>
+    par <span class="hl">real chahiye to hug se leke sab milega</span> 🤗❤️</p>
+    <p><b>These 6 gifts are for you<br>on this New Year</b> 🎁✨</p>
+    <p>Bas ek chhoti si request hai…<br><span class="hl">please make some time to text me</span> 🥺💬</p>
+    <p class="small" id="msgFrom">— tumhara wala</p>
+  </div>
+  <div class="row"><button class="btn pink" data-next="6">Aakhri surprise 🎆</button></div>
+</section>
+
+<!-- 7 final -->
+<section class="screen" id="s6">
   <div class="kicker">✨ Happy New Year ✨</div>
   <div class="year shine">2027</div>
   <h2 id="finalLine">Tumhara saal ho, bas tumhara 💫</h2>
@@ -121,6 +164,10 @@ input:focus{border-color:var(--gold)}
     <button class="btn" id="makeLink">Mera link banao ✨</button>
     <button class="btn pink" id="copyLink" style="display:none">Link copy karo 📋</button>
   </div>
+  <div class="madeBy shine">Made by Techeonn ❤️</div>
+  <div id="commentCta">💬 Comment LINK — apna wala bhej dunga</div>
+  <div class="endBadges"><span>❤️ Like</span><span>↗️ Share</span><span>➕ Follow @techeonn</span></div>
+  <p class="small">Roz ek naya crazy project — follow kar lo, miss mat karna 🚀</p>
 </section>
 
 <div class="dots" id="dots"></div><div id="toast"></div>
@@ -129,6 +176,7 @@ const q=new URLSearchParams(location.search);
 const name=(q.get('name')||'').trim().slice(0,24), from=(q.get('from')||'').trim().slice(0,24);
 if(name){document.getElementById('nameLine').textContent='Hey '+name;document.title='For '+name+' ✨ New Year surprise';}
 if(from)document.getElementById('fromLine').textContent='A wish from '+from+' 💌';
+if(from)document.getElementById('msgFrom').textContent='— '+from+', tumhara wala 💌';
 if(name)document.getElementById('finalLine').textContent=name+', tumhara saal ho 💫';
 
 /* countdown to Jan 1 2027 local */
@@ -140,11 +188,11 @@ tick();setInterval(tick,1000);
 
 /* screens */
 let cur=0;const dots=document.getElementById('dots');
-for(let i=0;i<5;i++){const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d);}
+for(let i=0;i<7;i++){const d=document.createElement('i');if(!i)d.className='on';dots.appendChild(d);}
 function go(n){cur=n;document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('on',i===n));
  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===n));
  burst(innerWidth/2,innerHeight*0.35,90);confetti(50);
- if(n===4)finale();}
+ if(n===6)finale();}
 document.getElementById('gift').onclick=e=>{burst(e.clientX,e.clientY,160);confetti(120);setTimeout(()=>go(1),350);};
 document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>go(+b.dataset.next));
 document.getElementById('again').onclick=()=>go(0);
@@ -174,6 +222,26 @@ wishes.forEach((w,i)=>{const b=document.createElement('button');b.className='bal
   document.getElementById('wish').textContent=w;
   if(popped===6)setTimeout(()=>go(4),1600);};
  box.appendChild(b);});
+
+
+/* 6 gifts */
+const giftItems=[
+ ['💐','Flowers','💐 Phool tumhare liye — tumhari smile jaise fresh!'],
+ ['🍫','Chocolates','🍫 Chocolates — tumse zyada meethi to nahi, par try kiya hai 😉'],
+ ['🧸','Teddy','🧸 Teddy — jab main paas na hoon, isko hug kar lena 🤗'],
+ ['🌸','Perfume','🌸 Perfume — taaki meri yaad hamesha saath rahe ✨'],
+ ['⌚','Watch','⌚ Watch — mera saara time, sirf tumhare liye ⏰❤️'],
+ ['🎂','Cake','🎂 Cake — New Year ki mithaas, tumhare naam! 🎉']];
+let opened=0;const gbox=document.getElementById('gifts');
+giftItems.forEach((g,i)=>{const b=document.createElement('button');b.className='giftbox';
+ b.style.animationDelay=(i*0.28)+'s';
+ b.innerHTML='<span class="ge">🎁</span><span class="gl">Gift '+(i+1)+'</span>';
+ b.onclick=e=>{if(b.classList.contains('open'))return;b.classList.add('open');opened++;
+  b.innerHTML='<span class="ge">'+g[0]+'</span><span class="gl">'+g[1]+'</span>';
+  burst(e.clientX,e.clientY,130);confetti(70);
+  document.getElementById('giftMsg').textContent=g[2];
+  if(opened===6)setTimeout(()=>go(5),1900);};
+ gbox.appendChild(b);});
 
 /* share + link maker */
 let myLink='';
@@ -226,4 +294,8 @@ addEventListener('pointerdown',e=>{burst(e.clientX,e.clientY,26);
   s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
   s.style.setProperty('--dx',(Math.random()*130-65)+'px');s.style.setProperty('--dy',(Math.random()*130-65)+'px');
   document.body.appendChild(s);setTimeout(()=>s.remove(),850);}});
+const demoScreen=parseInt(q.get('screen')||'-1',10);
+if(demoScreen>=0&&demoScreen<7){const st=document.createElement('style');st.textContent='.screen{transition:none!important}';document.head.appendChild(st);setTimeout(()=>{go(demoScreen);
+ if(q.get('open')==='1'){document.querySelectorAll('.giftbox').forEach(b=>b.click());setTimeout(()=>go(demoScreen),2100);}
+ if(q.get('pop')==='1')document.querySelectorAll('.balloon').forEach(b=>b.click());},450);}
 </script></body></html>
